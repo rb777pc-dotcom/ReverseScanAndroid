@@ -2,23 +2,15 @@
 
 **3D-сканер объектов для Android · ARCore Depth API · экспорт PLY / OBJ / STL**
 
-[English version](README.md) · [Скачать APK](https://github.com/rb777pc-dotcom/ReverseScanAndroid/actions/workflows/reversescan-full-build.yml) · [Сообщить об ошибке](https://github.com/rb777pc-dotcom/ReverseScanAndroid/issues/new/choose) · [Все обращения](https://github.com/rb777pc-dotcom/ReverseScanAndroid/issues)
+[English version](README.md) · [Скачать APK](https://github.com/rb777pc-dotcom/ReverseScanAndroid/releases/tag/latest) · [Сообщить об ошибке](https://github.com/rb777pc-dotcom/ReverseScanAndroid/issues/new/choose) · [Все обращения](https://github.com/rb777pc-dotcom/ReverseScanAndroid/issues)
 
 ## Последняя сборка
 
-**Текущая версия приложения: 0.9.1**  
-Откройте страницу сборок ниже и выберите последний успешный запуск.
+**Текущая версия приложения: 0.9.4**
 
-Как скачать APK:
+Скачайте APK прямо со страницы [последнего релиза](https://github.com/rb777pc-dotcom/ReverseScanAndroid/releases/tag/latest): раскройте **Assets** и нажмите `ReverseScan3D.apk`. Устанавливайте на Android-устройство с поддержкой ARCore и Depth API.
 
-1. Откройте последний успешный запуск сборки.
-2. Прокрутите страницу вниз до раздела **Artifacts**.
-3. Скачайте **ReverseScan-full**. Не выбирайте `ReverseScan-native` — это внутренняя предварительная сборка, а не полный сканер.
-4. Распакуйте ZIP-архив и установите `app-debug.apk` на Android-устройство с поддержкой ARCore.
-
-Для более новой версии откройте [Actions](https://github.com/rb777pc-dotcom/ReverseScanAndroid/actions/workflows/reversescan-full-build.yml), выберите последний успешный запуск **Build ReverseScan 3D scanner** и скачайте артефакт **ReverseScan-full**.
-
-> Артефакты Actions хранятся ограниченное время и затем удаляются согласно сроку хранения. Постоянный GitHub Release пока не опубликован. Автоматический архив **Source code** — это исходники, а не установочный APK.
+> Релиз — отладочная сборка, он заменяется при каждой успешной сборке. Автоматические архивы **Source code** — это исходники, а не установочный APK.
 
 ## Возможности
 
@@ -55,11 +47,9 @@
 
 ## Сборка
 
-Полный устанавливаемый сканер собирает workflow **Build ReverseScan 3D scanner**. Каталог `app/` оставлен как внутренняя нативная цель для предварительной проверки и тестов; APK из артефакта **ReverseScan-native** не является полной версией сканера.
+Приложение — один Gradle-модуль `app/` (Kotlin, ARCore Depth API, без сторонних движков реконструкции). GitHub Actions собирает его workflow [Build ReverseScan 3D](.github/workflows/build-apk.yml), запускает JVM-тесты и публикует `ReverseScan3D.apk` в релиз `latest`.
 
-- Workflow: [reversescan-full-build.yml](.github/workflows/reversescan-full-build.yml)
-- Инструкция по сборке: [BUILD_APK_RU.md](BUILD_APK_RU.md)
-- Ветка исходников текущей полной сборки: `fix-five-reported-defects`
+- Инструкция по установке: [BUILD_APK_RU.md](BUILD_APK_RU.md)
 
 ## Поддержка и обратная связь
 

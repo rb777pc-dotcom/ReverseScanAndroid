@@ -97,4 +97,4 @@ jobs:
           gh release create latest ReverseScan3D.apk \
             --prerelease \
             --title "ReverseScan 3D ${VERSION} (latest build)" \
-            --notes "Debug build ${VERSION} from commit ${GITHUB_SHA::7}."
+            --notes "Debug build ${VERSION} from commit ${GITHUB_SHA::7}. Download ReverseScan3D.apk and install it."

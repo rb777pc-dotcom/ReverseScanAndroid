@@ -2,14 +2,20 @@
 
 ## Скачать готовое приложение
 
-1. Откройте [страницу последнего релиза](https://github.com/rb777pc-dotcom/ReverseScanAndroid/releases/tag/latest).
-2. Раскройте блок **Assets** и нажмите `ReverseScan3D.apk`.
+1. Откройте [страницу сборок полного сканера](https://github.com/rb777pc-dotcom/ReverseScanAndroid/actions/workflows/reversescan-full-build.yml).
+2. Внизу страницы найдите блок **Artifacts**.
+3. Скачайте архив **ReverseScan-full**.
+4. Распакуйте ZIP и установите файл `app-debug.apk`.
 
-Архивы **Source code** — это исходники, а не установочные файлы. Релиз `latest` обновляется при каждой успешной сборке. Если сборка ещё не завершилась, APK можно взять в артефакте **ReverseScan-3D** на странице запуска в [Actions](https://github.com/rb777pc-dotcom/ReverseScanAndroid/actions) (внутри ZIP).
+**Важно:** `ReverseScan-native` — вспомогательная внутренняя сборка, а не полный сканер. Архивы **Source code** также не являются установочными файлами.
+
+Для последующих версий откройте [список сборок](https://github.com/rb777pc-dotcom/ReverseScanAndroid/actions/workflows/reversescan-full-build.yml), выберите последний успешный запуск workflow **Build ReverseScan 3D scanner** и скачайте артефакт **ReverseScan-full**.
+
+Артефакты GitHub Actions временные и удаляются по истечении срока хранения. Постоянный раздел Releases пока не настроен.
 
 ## Установка на Android
 
-1. Перенесите `ReverseScan3D.apk` на телефон или скачайте его непосредственно на телефон.
+1. Перенесите `app-debug.apk` на телефон или скачайте его непосредственно на телефон.
 2. Откройте APK через файловый менеджер.
 3. Если Android запросит разрешение, разрешите установку приложений из этого источника.
 4. Запустите ReverseScan 3D и предоставьте доступ к камере.
@@ -23,4 +29,4 @@
 
 ## Для разработчиков
 
-Сборку выполняет workflow [Build ReverseScan 3D](.github/workflows/build-apk.yml): JVM-тесты, `assembleDebug`, публикация APK. Локально: `gradle testDebugUnitTest assembleDebug` (Gradle 8.9, JDK 17, Android SDK 35).
+Полный сканер собирается workflow [Build ReverseScan 3D scanner](.github/workflows/reversescan-full-build.yml). В корневом каталоге `app/` находится вспомогательная нативная цель для предварительной сборки и JVM-тестов; её APK не является полной версией сканера.

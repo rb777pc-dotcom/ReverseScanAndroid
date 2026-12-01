@@ -2702,3 +2702,43 @@ replace_once(
     "        val info = ic.resolutionInfo",
     "        val info = ic?.resolutionInfo"
 )
+
+
+# ---------------------------------------------------------------------------
+# Capture fix (v0.9.5): object detection is a HINT, it must never block shooting.
+# Before this block the ML Kit detector acted as a hard gate in three places:
+#   1) sensor readings were ignored unless the object was currently detected,
+#   2) takePhoto() refused to shoot (even manually) unless detected and not at the edge,
+#   3) the object counted as lost after only 3 missed analysis frames.
+# The 3D object box is computed after SfM from the user's tap, so live detection is
+# not needed to decide when to take a picture.
+# ---------------------------------------------------------------------------
+CAPTURE_KT = "app/src/main/java/app/strata3d/capture/CameraXCapture.kt"
+
+# 1) SmartShutter receives sensor readings whenever SMART mode is on.
+replace_once(
+    CAPTURE_KT,
+    "        if (_state.value.mode != Mode.SMART) return\n"
+    "        if (_state.value.objectDetected != true || _state.value.objectNearEdge) return",
+    "        if (_state.value.mode != Mode.SMART) return"
+)
+
+# 2) takePhoto() no longer refuses when the detector has lost the object.
+replace_once(
+    CAPTURE_KT,
+    "        val liveTarget = _state.value\n"
+    "        if (liveTarget.objectDetected != true || liveTarget.objectNearEdge) {\n"
+    "            synchronized(lock) { shutter.onPhotoFinished(false) }\n"
+    "            _state.update { it.copy(notice = if (it.objectNearEdge) Notice.TARGET_EDGE else Notice.TARGET_LOST) }\n"
+    "            return\n"
+    "        }\n",
+    ""
+)
+
+# 3) Tolerate short detector dropouts (white, plain or glossy objects) before showing "lost".
+_capture_path = ROOT / CAPTURE_KT
+_capture_text = _capture_path.read_text()
+_missed_count = _capture_text.count("missedObjectFrames >= 3")
+if _missed_count < 2:
+    raise SystemExit("Expected the object-loss threshold in CameraXCapture.kt; refusing partial patch")
+_capture_path.write_text(_capture_text.replace("missedObjectFrames >= 3", "missedObjectFrames >= 12"))

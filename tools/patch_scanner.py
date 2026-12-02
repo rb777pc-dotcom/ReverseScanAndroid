@@ -698,10 +698,12 @@ replace_region(
             // the best seed so a later, worse attempt cannot replace it.
             val gap = (views / 16).coerceIn(2, 8)
             val stride = (views / 8).coerceAtLeast(1)
-            val candidates = (0 until (views - gap) step stride).take(8).map { it to (it + gap) }
+            val candidates = (0 until (views - gap) step stride).take(3).map { it to (it + gap) }
             var bestPair: Pair<Int, Int>? = null
             var bestPlaced = placed
+            val retryDeadlineMs = System.currentTimeMillis() + 8 * 60_000L
             for ((a, b) in candidates) {
+                if (System.currentTimeMillis() > retryDeadlineMs) break
                 attempt++
                 val args = sequentialArgs.dropLast(1) + listOf("--initial-pair=$a,$b", scene.path)
                 val succeeded = try {
@@ -2705,34 +2707,31 @@ replace_once(
 
 
 # ---------------------------------------------------------------------------
-# Capture fix (v0.9.5): object detection is a HINT, it must never block shooting.
+# Capture fix (v0.9.5): a detector that is blind must not block shooting.
 # Before this block the ML Kit detector acted as a hard gate in three places:
 #   1) sensor readings were ignored unless the object was currently detected,
 #   2) takePhoto() refused to shoot (even manually) unless detected and not at the edge,
 #   3) the object counted as lost after only 3 missed analysis frames.
-# The 3D object box is computed after SfM from the user's tap, so live detection is
-# not needed to decide when to take a picture.
+# Now shooting is blocked only when the detector POSITIVELY sees the object near the frame
+# edge (so photos stay centred on the tapped object); when the detector loses a plain or
+# glossy object, shooting continues from the gyroscope alone, like the original shutter.
 # ---------------------------------------------------------------------------
 CAPTURE_KT = "app/src/main/java/app/strata3d/capture/CameraXCapture.kt"
 
-# 1) SmartShutter receives sensor readings whenever SMART mode is on.
+# 1) SmartShutter receives sensor readings unless the object is visibly at the frame edge.
 replace_once(
     CAPTURE_KT,
     "        if (_state.value.mode != Mode.SMART) return\n"
     "        if (_state.value.objectDetected != true || _state.value.objectNearEdge) return",
-    "        if (_state.value.mode != Mode.SMART) return"
+    "        if (_state.value.mode != Mode.SMART) return\n"
+    "        if (_state.value.objectDetected == true && _state.value.objectNearEdge) return"
 )
 
-# 2) takePhoto() no longer refuses when the detector has lost the object.
+# 2) takePhoto() refuses only when the object is positively detected near the edge.
 replace_once(
     CAPTURE_KT,
-    "        val liveTarget = _state.value\n"
-    "        if (liveTarget.objectDetected != true || liveTarget.objectNearEdge) {\n"
-    "            synchronized(lock) { shutter.onPhotoFinished(false) }\n"
-    "            _state.update { it.copy(notice = if (it.objectNearEdge) Notice.TARGET_EDGE else Notice.TARGET_LOST) }\n"
-    "            return\n"
-    "        }\n",
-    ""
+    "        if (liveTarget.objectDetected != true || liveTarget.objectNearEdge) {",
+    "        if (liveTarget.objectDetected == true && liveTarget.objectNearEdge) {"
 )
 
 # 3) Tolerate short detector dropouts (white, plain or glossy objects) before showing "lost".

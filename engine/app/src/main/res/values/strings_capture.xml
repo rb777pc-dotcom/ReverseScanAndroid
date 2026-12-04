@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Entry points in the viewer -->
+    <string name="capture_entry">Съёмки</string>
+    <string name="capture_object">Сканировать предмет</string>
+
+    <!-- Library -->
+    <string name="captures_title">Мои съёмки</string>
+    <string name="capture_new">Новая съёмка</string>
+    <string name="captures_empty_title">Сделайте первую съёмку</string>
+    <string name="captures_empty_body">Медленно обойдите неподвижный предмет с телефоном. Приложение автоматически делает резкие фотографии со всех сторон для построения 3D-модели.</string>
+    <string name="capture_untitled">Съёмка %1$s</string>
+    <string name="capture_stats">%1$d фото · охват ракурсов %2$d%% · %3$s</string>
+    <string name="capture_interrupted">Прервано · сохранено фото: %1$d</string>
+    <string name="capture_rename">Переименовать</string>
+    <string name="capture_export">Экспорт ZIP</string>
+    <string name="capture_delete">Удалить</string>
+    <string name="capture_delete_title">Удалить эту съёмку?</string>
+    <string name="capture_delete_body">Все %1$d фотографий будут удалены с телефона. Отменить это действие нельзя.</string>
+    <string name="capture_rename_title">Переименовать съёмку</string>
+    <string name="capture_name_hint">Название</string>
+    <string name="capture_exporting">Экспорт: %1$d%%…</string>
+    <string name="capture_exported">Съёмка экспортирована</string>
+    <string name="capture_export_failed">Не удалось экспортировать. Проверьте свободное место.</string>
+    <string name="capture_more">Дополнительно</string>
+    <string name="capture_device_report">Сведения об устройстве</string>
+    <string name="capture_back">Назад</string>
+    <string name="capture_copy">Копировать</string>
+    <string name="capture_copied">Скопировано</string>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="close">Закрыть</string>
+
+    <!-- ARCore notice (Google's required disclosure) -->
+
+    <!-- Availability and permission -->
+    <string name="capture_permission_title">Нужен доступ к камере</string>
+    <string name="capture_permission_body">Камера используется только во время съёмки. Фотографии сохраняются на этом телефоне.</string>
+    <string name="capture_permission_allow">Разрешить камеру</string>
+    <string name="capture_permission_settings">Открыть настройки</string>
+
+    <!-- Capture screen -->
+    <string name="capture_close">Закрыть съёмку</string>
+    <string name="capture_done">Готово</string>
+    <string name="capture_coverage_desc">Охват ракурсов: %1$d%%</string>
+    <string name="capture_leave_title">Сохранить эту съёмку?</string>
+    <string name="capture_leave_body">Сделано фотографий: %1$d.</string>
+    <string name="capture_keep">Сохранить</string>
+    <string name="capture_discard">Удалить</string>
+    <string name="capture_error_title">Съёмка остановлена</string>
+
+    <string name="guide_hot">Телефон перегрелся. Съёмка приостановлена до охлаждения.</string>
+    <string name="guide_low_storage">Почти закончилось место. Съёмка приостановлена.</string>
+    <string name="guide_paused">Съёмка на паузе</string>
+
+    <!-- Summary -->
+    <string name="capture_saved">Съёмка сохранена</string>
+    <string name="capture_summary_photos">Фотографии</string>
+    <string name="capture_summary_covered">Охват ракурсов</string>
+    <string name="capture_summary_size">Размер</string>
+    <string name="capture_summary_missing_low">Не хватает ракурсов снизу.</string>
+    <string name="capture_summary_missing_mid">Не хватает ракурсов сверху.</string>
+    <string name="capture_summary_complete">Все стороны объекта охвачены.</string>
+    <string name="capture_summary_next">Можно запускать построение 3D-модели.</string>
+
+    <!-- CameraX capture: object tap, smart shutter (approved mockups A–E, 2026-11-11). -->
+    <string name="capture_tap_object">Нажмите на предмет в кадре, чтобы начать съёмку</string>
+    <string name="capture_keep_moving">Продолжайте медленно обходить предмет</string>
+    <string name="capture_hold_steady">Остановите телефон на мгновение</string>
+    <string name="capture_saving_photo">Сохраняю фотографию…</string>
+    <string name="capture_manual_hint">Нажмите кнопку затвора для каждого снимка</string>
+    <string name="capture_photo_failed">Не удалось сохранить фото. Автосъёмка приостановлена.</string>
+    <string name="capture_no_sensors">Нет датчиков движения. Используйте ручную съёмку.</string>
+    <string name="capture_count">Фото: %1$d · рекомендуется 40 и более</string>
+    <string name="capture_mode_smart">Автосъёмка</string>
+    <string name="capture_mode_manual">Вручную</string>
+    <string name="capture_pause_short">Пауза</string>
+    <string name="capture_resume">Продолжить</string>
+    <string name="capture_shutter_desc">Сделать фото</string>
+    <string name="capture_shutter_locked">Сначала нажмите на объект в кадре</string>
+    <string name="capture_shutter_setting">Кнопка съёмки</string>
+    <string name="capture_shutter_smart_desc">Фото делается автоматически, когда вы меняете ракурс и на мгновение останавливаете телефон.</string>
+    <string name="capture_shutter_manual_desc">Каждое фото делается нажатием кнопки.</string>
+    <string name="capture_guide_title">Обойдите предмет по кругу</string>
+    <string name="capture_guide_body">Держите предмет в центре кадра. Автосъёмка делает фото сама, когда ракурс изменился и телефон неподвижен. Для верхних ракурсов слегка наклоните камеру вниз. Индикатор показывает охват ракурсов по наклону телефона, а не измеряет отснятые участки поверхности.</string>
+    <string name="capture_guide_done">Бирюзовый — снято</string>
+    <string name="capture_import">Импорт ZIP съёмки</string>
+    <string name="capture_import_short">Импорт ZIP</string>
+    <string name="capture_new_scan">Начать новое сканирование</string>
+    <string name="capture_torch_on">Фонарик ВКЛ</string>
+    <string name="capture_torch_off">Фонарик ВЫКЛ</string>
+    <string name="capture_coverage_title">Карта ракурсов</string>
+    <string name="capture_coverage_done">Бирюзовый сектор — ракурс уже снят</string>
+    <string name="capture_coverage_missing">Серый сектор — ракурс ещё нужен</string>
+    <string name="capture_coverage_bottom">Нижнюю сторону под столом можно доснять отдельно, перевернув предмет</string>
+    <string name="capture_guide_missing">Серый — ещё не снято</string>
+    <string name="capture_imported">Съёмка импортирована</string>
+    <string name="capture_import_failed">Не удалось импортировать архив. Выберите ZIP-экспорт ReverseScan 3D.</string>
+    <string name="capture_continue">Доснять объект</string>
+    <string name="capture_target_lost">Предмет потерян — фото не сделано. Верните его в кадр.</string>
+    <string name="capture_target_edge">Предмет у края кадра — переместите его ближе к центру.</string>
+    <string name="capture_target_edge_label">ПРЕДМЕТ У КРАЯ — ВЕРНИТЕ В ЦЕНТР</string>
+    <string name="capture_target_detected_label">ПРЕДМЕТ В КАДРЕ — ОТСЛЕЖИВАЕТСЯ</string>
+    <string name="capture_target_lost_label">ПРЕДМЕТ ПОТЕРЯН — НАВЕДИТЕ КАМЕРУ</string>
+    <string name="capture_target_wait_label">НАЖМИТЕ НА ПРЕДМЕТ В КАДРЕ</string>
+</resources>

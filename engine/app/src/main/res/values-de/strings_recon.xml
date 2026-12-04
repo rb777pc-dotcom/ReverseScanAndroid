@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- On-device reconstruction (service notification and progress). -->
+    <string name="recon_channel">Modellrekonstruktion</string>
+    <string name="recon_notification_title">3D-Modell wird erstellt</string>
+    <string name="recon_notification_starting">Wird gestartet …</string>
+    <string name="recon_stage_import">Fotos werden vorbereitet</string>
+    <string name="recon_stage_cameras">Fotos werden zugeordnet</string>
+    <string name="recon_stage_box">Objekt wird erkannt</string>
+    <string name="recon_stage_depth">Tiefe wird berechnet</string>
+    <string name="recon_stage_points">Punktwolke wird erstellt</string>
+    <string name="recon_stage_surface">Oberfläche wird erstellt</string>
+    <string name="recon_stage_ground">Unterlage unter dem Objekt wird entfernt</string>
+    <string name="recon_stage_clean">Modell wird bereinigt</string>
+    <string name="recon_stage_texture">Farben und Textur werden übertragen</string>
+    <string name="recon_stage_steps">%1$s (%2$d von %3$d)</string>
+
+    <!-- Build card on the capture summary (approved mockups A-E, 2026-11-11). -->
+    <string name="recon_build_title">3D-Modell erstellen</string>
+    <string name="recon_build_body">Die Berechnung läuft auf diesem Telefon und dauert etwa 5–25 Minuten. Sie können die App verlassen; der Vorgang läuft weiter.</string>
+    <string name="recon_build">Modell erstellen</string>
+    <string name="recon_building">3D-Modell wird erstellt</string>
+    <string name="recon_step">Schritt %1$d von %2$d · %3$s</string>
+    <string name="recon_elapsed">Bisher %1$s</string>
+    <string name="recon_leave_hint">Sie können die App verlassen. Der Fortschritt wird auch in der Benachrichtigung angezeigt.</string>
+    <string name="recon_placed_detail">%1$s · %2$d von %3$d Fotos verwendet</string>
+    <string name="recon_ready">Modell fertig</string>
+    <string name="recon_ready_time">Erstellt in %1$s</string>
+    <string name="recon_ready_stats">Dauer: %1$s · verwendete Fotos: %2$d von %3$d · Punkte: %4$s</string>
+    <string name="recon_ready_gaps">%1$d Fotos konnten nicht zugeordnet werden (möglicherweise wegen glatter oder glänzender Flächen). Dort kann das Modell Lücken aufweisen.</string>
+    <string name="recon_open">Im Viewer öffnen</string>
+    <string name="recon_build_again">Erneut erstellen</string>
+    <string name="recon_failed">Modell konnte nicht erstellt werden</string>
+    <string name="recon_try_again">Erneut versuchen</string>
+    <string name="recon_cancelled_note">Der letzte Vorgang wurde abgebrochen.</string>
+    <string name="recon_minutes_seconds">%1$d Min. %2$d Sek.</string>
+    <string name="recon_seconds">%1$d Sek.</string>
+    <string name="recon_err_unsupported">Der Prozessor dieses Telefons wird für die Modellrekonstruktion nicht unterstützt.</string>
+    <string name="recon_err_storage">Nicht genügend freier Speicher. Geben Sie Speicherplatz frei und versuchen Sie es erneut.</string>
+    <string name="recon_err_memory">Der Arbeitsspeicher war knapp; der Vorgang wurde beendet. Schließen Sie andere Apps und versuchen Sie es erneut.</string>
+    <string name="recon_err_placed">Zu wenige Fotos konnten zugeordnet werden. Nehmen Sie das Objekt erneut langsam von allen Seiten auf.</string>
+    <string name="recon_err_no_object">Die Fotos zeigen nicht durchgehend dasselbe Objekt. Nehmen Sie das Objekt erneut auf und halten Sie es mittig im Bild.</string>
+    <string name="recon_err_tap">Das angetippte Objekt stimmt nicht mit dem Objekt überein, das auf den Fotos im Mittelpunkt steht. Starten Sie eine neue Aufnahme und tippen Sie auf das Objekt, das Sie umrunden.</string>
+    <string name="recon_err_tool">Beim Erstellen des Modells ist ein Fehler aufgetreten. Versuchen Sie es erneut.</string>
+    <string name="recon_err_interrupted">Die Modellrekonstruktion wurde unerwartet beendet. Versuchen Sie es erneut.</string>
+
+    <!-- Box review (approved mockups 2, 3, F, G, 2026-11-11). -->
+    <string name="recon_review_switch">Begrenzungsrahmen vor dem Erstellen prüfen</string>
+    <string name="recon_review_switch_body">Aus: Die App bestimmt den Rahmen automatisch und erstellt das Modell ohne Unterbrechung. Ein: Nach dem Zuordnen der Fotos wird angehalten, damit Sie den Rahmen prüfen können.</string>
+    <string name="recon_review_title">Begrenzungsrahmen prüfen</string>
+    <string name="recon_review_body">%1$d von %2$d Fotos wurden zugeordnet. Prüfen Sie den Rahmen um das Objekt.</string>
+    <string name="recon_review_notification">Fotos zugeordnet. Tippen Sie hier, um den Rahmen zu prüfen und fortzufahren.</string>
+    <string name="recon_review_photo">Foto %1$d von %2$d</string>
+    <string name="recon_review_reset">Zurücksetzen</string>
+    <string name="recon_review_unavailable">Der Begrenzungsrahmen kann auf diesen Fotos nicht angezeigt werden.</string>
+    <!-- Real-world size of a built model (one measurement; the rest follows from the photos). -->
+    <string name="size_row_label">Reale Größe</string>
+    <string name="size_add_optional">Hinzufügen (optional)</string>
+    <string name="size_row_height">Höhe %1$s</string>
+    <string name="size_row_width">Breite %1$s</string>
+    <string name="size_title_height">Wie hoch ist das Objekt?</string>
+    <string name="size_title_width">Wie breit ist das Objekt?</string>
+    <string name="size_body_height">Von der Standfläche bis zum höchsten Punkt des Objekts. Ein ungefährer Wert genügt.</string>
+    <string name="size_body_width">An der breitesten Stelle des Objekts, von oben gesehen. Ein ungefährer Wert genügt.</string>
+    <string name="size_axis_height">Höhe</string>
+    <string name="size_axis_width">Breite</string>
+    <string name="size_follow_height">Breite und Tiefe werden anhand der Fotos berechnet.</string>
+    <string name="size_follow_width">Höhe und Tiefe werden anhand der Fotos berechnet.</string>
+    <string name="size_value_label">Größe</string>
+    <string name="size_skip">Überspringen</string>
+    <string name="size_save">Speichern</string>
+    <string name="size_error_number">Geben Sie eine Zahl ein, z. B. 25 oder 12,5</string>
+    <string name="size_error_range">Geben Sie eine Größe zwischen %1$s und %2$s ein.</string>
+    <string name="size_not_set">Größe nicht festgelegt</string>
+    <string name="size_add">Größe hinzufügen</string>
+    <string name="size_edit">Bearbeiten</string>
+    <string name="size_failed">Die Größe konnte nicht übernommen werden. Versuchen Sie es erneut.</string>
+    <string name="recon_preview_description">Vorschau des erstellten Modells</string>
+    <string name="export_model">Modell exportieren</string>
+    <string name="export_glb">GLB</string>
+    <string name="export_glb_body">Eine Datei mit eingebetteten Farben. Für die meisten 3D-Apps und Viewer geeignet.</string>
+    <string name="export_obj">OBJ (.zip)</string>
+    <string name="export_obj_body">Modell, Materialien und Texturbilder, z. B. für Blender.</string>
+    <string name="export_about_size">ca. %1$s</string>
+    <string name="export_sized">In realer Größe gespeichert.</string>
+    <string name="export_unsized">Für dieses Modell ist noch keine reale Größe festgelegt. Fügen Sie eine Größe hinzu, um im realen Maßstab zu exportieren.</string>
+    <string name="export_save">Speichern</string>
+    <string name="export_share">Teilen</string>
+    <string name="export_writing">%1$s wird geschrieben … %2$d%%</string>
+    <string name="export_saved">Gespeichert</string>
+    <string name="export_open">Öffnen</string>
+    <string name="export_no_app">Auf diesem Telefon ist keine App zum Öffnen dieses Dateityps installiert.</string>
+    <string name="export_failed">Export nicht abgeschlossen. Versuchen Sie es erneut.</string>
+</resources>

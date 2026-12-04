@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: Support, Help, About, Credits, License (each opens a full-screen page). -->
+    <string name="info_support">Kontakt</string>
+    <string name="info_help">Hilfe</string>
+    <string name="info_about">Über ReverseScan 3D</string>
+    <string name="info_credits">Komponenten und Danksagungen</string>
+    <string name="info_license">Lizenzen</string>
+    <string name="info_close">Schließen</string>
+    <string name="info_version">%1$s (Build %2$d)</string>
+
+    <string name="support_body">Kontakt zum Entwickler: rb-service@live.de
+Quellcode und Fehlerberichte: https://github.com/rb777pc-dotcom/ReverseScanAndroid</string>
+
+    <string name="about_body">ReverseScan 3D ist eine Android-App zum Aufnehmen, Erstellen und Anzeigen dreidimensionaler Modelle.
+
+AUFNAHME UND REKONSTRUKTION
+• Aufnahme eines unbeweglichen Objekts mit automatischem oder manuellem Kameraauslöser.
+• Bildschirmanleitungen helfen, das Objekt im Bild zu halten und überlappende Blickwinkel aufzunehmen.
+• Aufnahmesitzungen und Fotos auf dem Gerät speichern; ZIP-Archive exportieren und importieren.
+• 3D-Modelle direkt auf dem Telefon aus einer Fotoserie rekonstruieren.
+• Farbe und Textur aus den Fotos auf das Modell übertragen.
+
+3D-ANSICHT UND WERKZEUGE
+• STL, OBJ, PLY, 3MF, glTF und GLB importieren.
+• Modelle drehen, verschieben und zoomen; Perspektiv- und Orthogonalansicht sowie Standardansichten nutzen.
+• Abstände zwischen zwei Oberflächenpunkten messen und einen Schnitt durch das Modell anzeigen.
+• Modellinformationen anzeigen und Netzfehler wie offene oder nicht-mannigfaltige Kanten sowie fehlerhafte Dreiecke analysieren.
+• Ansichten speichern und Modelle als GLB oder OBJ exportieren.
+
+Aufnahme und Rekonstruktion erfolgen auf dem Gerät. Das Ergebnis hängt von Beleuchtung, Oberflächenstruktur, Reflexionen, Bildüberlappung und Geräteleistung ab. Die App ist kein kalibriertes Messgerät und garantiert kein geschlossenes oder druckfertiges Netz.</string>
+    <string name="about_thanks">Entwickler: BÄHR. Copyright © 2026. Kontakt: rb-service@live.de. Projekt und Quellcode: https://github.com/rb777pc-dotcom/ReverseScanAndroid.</string>
+
+    <string name="license_copyright">Copyright © 2026 BÄHR. Änderungen für ReverseScan 3D.</string>
+    <string name="license_body">ReverseScan 3D wird unter der GNU Affero General Public License Version 3 (AGPL-3.0) veröffentlicht. Entwickler der ReverseScan-Änderungen: BÄHR. Kontakt: rb-service@live.de. Projekt und Quellcode: https://github.com/rb777pc-dotcom/ReverseScanAndroid. Erforderliche Urheberrechtshinweise des ursprünglichen Projekts und der Drittanbieter bleiben in den vollständigen Lizenz- und Hinweisdokumenten erhalten.</string>
+    <string name="license_full">Vollständiger Lizenztext (GNU AGPL v3)</string>
+    <string name="license_notices">Hinweise zu Drittanbieter-Komponenten</string>
+
+    <string name="help_body">1. MODELL ÖFFNEN ODER IMPORTIEREN
+Tippen Sie auf 3D-Modell öffnen und wählen Sie eine Datei im Android-Dateiauswahldialog. Unterstützt werden STL, OBJ, PLY, 3MF, glTF und GLB. ZIP-Archive können geöffnet werden, wenn sie ein unterstütztes Modell enthalten.
+
+2. 3D-ANSICHT STEUERN
+• Ein Finger dreht das Modell; zwei Finger verschieben es; Zusammenziehen und Spreizen ändert den Zoom.
+• Die Ansichtsleiste bietet Perspektive und Orthogonalprojektion sowie Ansichten von oben, vorne, seitlich und isometrisch.
+• Einpassen zentriert das Modell. Die Darstellungsmodi zeigen Oberfläche, Kanten oder Drahtmodell.
+
+3. MESSEN, SCHNEIDEN UND PRÜFEN
+• Wählen Sie Messen und tippen Sie zwei Punkte auf der Oberfläche an. Der Abstand wird anhand der Modellkoordinaten berechnet und ist keine unabhängige physische Kalibrierung.
+• Mit Schnitt und der verschiebbaren Ebene können Sie das Modellinnere untersuchen.
+• Die Netzprüfung erkennt unter anderem offene und nicht-mannigfaltige Kanten sowie fehlerhafte Dreiecke. Sie meldet Probleme, repariert sie aber nicht automatisch.
+
+4. OBJEKT AUFNEHMEN
+Öffnen Sie Aufnahmen, wählen Sie Neue Aufnahme und erlauben Sie den Kamerazugriff. Verwenden Sie gleichmäßiges Licht und matte, strukturierte Oberflächen. Glas, Spiegel, glänzendes Metall und einfarbige Flächen sind schwierig zu rekonstruieren. Tippen Sie auf das Objekt, um zu starten. Gehen Sie langsam darum herum und halten Sie es im Bild. Die Fotos müssen sich überlappen. Etwa 40 oder mehr Fotos sind ein guter Ausgangspunkt.
+
+5. SPEICHERN UND MODELL ERSTELLEN
+Tippen Sie auf Fertig. Die Aufnahme erscheint unter Meine Aufnahmen. Sie können sie umbenennen oder als ZIP sichern. Öffnen Sie die Aufnahme und wählen Sie 3D-Modell erstellen. Die Berechnung erfolgt auf dem Telefon und kann mehrere Minuten dauern. Sorgen Sie für ausreichend freien Speicher.
+
+6. ERGEBNIS PRÜFEN UND EXPORTIEREN
+Öffnen Sie das fertige Modell und prüfen Sie alle Seiten. Bereiche mit zu wenigen Fotos können Löcher oder Verzerrungen enthalten. GLB kann Geometrie, Farben und Texturen in einer Datei speichern. OBJ wird als ZIP mit Modell, Materialien und Texturen exportiert.
+
+7. FEHLERBEHEBUNG
+• Zu wenige Fotos zugeordnet: mit mehr Überlappung und besserer Oberflächenstruktur erneut aufnehmen.
+• Eine Seite fehlt: zusätzliche Blickwinkel aufnehmen, ohne das Objekt während einer Sitzung zu bewegen.
+• Löcher im Modell: fehlende Bereiche fotografieren und erneut rekonstruieren. Eine garantierte automatische Lochfüllung ist in dieser Version nicht enthalten.
+• Zu wenig Speicher: andere Apps schließen und Gerätespeicher freigeben.</string>
+
+    <!-- Credits: one line per project ("name" by author (link) = what it does here). -->
+    <string name="credit_viewer">der ursprüngliche 3D-Viewer, aus dem diese App hervorgegangen ist</string>
+    <string name="credit_drako">Dekodierung von Draco-komprimierten glTF-Modellen</string>
+    <string name="credit_meshopt">Dekodierung von meshoptimizer-komprimierten glTF-Modellen</string>
+    <string name="credit_mve">Import von Fotos, Bestimmung der Kamerapositionen und Bereinigung des erstellten Modells</string>
+    <string name="credit_texturing">Einfärben des erstellten Modells anhand der Fotos</string>
+    <string name="credit_mapmap">Auswahl des Fotos, dessen Farben auf den jeweiligen Modellbereich übertragen werden</string>
+    <string name="credit_rayint">Prüfung, welche Modellbereiche auf den einzelnen Fotos sichtbar sind</string>
+    <string name="credit_openmvs">Berechnung der Tiefe aus Fotos und Aufbau der Modelloberfläche</string>
+    <string name="credit_opencv">Bildverarbeitung innerhalb der Modellrekonstruktion</string>
+    <string name="credit_boost">Allgemeine C++-Bausteine für die Modellrekonstruktion</string>
+    <string name="credit_cgal">Geometrieverarbeitung zum Aufbau der Modelloberfläche</string>
+    <string name="credit_vcg">Bereinigung und Vereinfachung der erstellten Oberfläche</string>
+    <string name="credit_nanoflann">Schnelle Suche nach nächstgelegenen Punkten während des Aufbaus</string>
+    <string name="credit_eigen">Mathematik (Matrizen und Vektoren) in der Modellrekonstruktion</string>
+    <string name="credit_tbb">Ausführung des Texturschritts auf mehreren Prozessorkernen</string>
+    <string name="credit_libjpeg">Einlesen der Fotos</string>
+    <string name="credit_libpng">Einlesen und Schreiben von Bildern innerhalb der Modellrekonstruktion</string>
+    <string name="credit_llvm_omp">Ausführung der Modellrekonstruktion auf mehreren Prozessorkernen</string>
+    <string name="credit_androidx">App-Bildschirme, Kamera und Fotoverwaltung</string>
+    <string name="plans_title">Für zukünftige Versionen geplant</string>
+    <string name="plans_body">Die folgenden Punkte werden geprüft und sind in dieser Version noch nicht verfügbar:
+• Maßstabskalibrierung und höhere Messgenauigkeit.
+• Werkzeuge zur Netzbearbeitung, zum Schließen von Löchern und zur Geometriekorrektur.
+• Weitere Austauschformate, einschließlich STEP, nach Entwicklung eines vollständigen CAD-Konverters.
+• Verbesserte Rekonstruktion schwieriger, einfarbiger und reflektierender Oberflächen.
+• Weitere Analysewerkzeuge und Funktionen zur Vorbereitung auf den 3D-Druck.
+
+Umfang und Zeitplan können sich ändern. Ein Eintrag bedeutet nicht, dass die Funktion bereits implementiert ist.</string>
+</resources>

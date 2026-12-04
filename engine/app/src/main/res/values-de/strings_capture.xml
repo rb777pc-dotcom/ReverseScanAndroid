@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Entry points in the viewer -->
+    <string name="capture_entry">Aufnahmen</string>
+    <string name="capture_object">Objekt aufnehmen</string>
+
+    <!-- Library -->
+    <string name="captures_title">Aufnahmen</string>
+    <string name="capture_new">Neue Aufnahme</string>
+    <string name="captures_empty_title">Erstes Objekt aufnehmen</string>
+    <string name="captures_empty_body">Gehen Sie mit dem Telefon um einen Gegenstand herum. ReverseScan 3D nimmt scharfe Fotos von allen Seiten für die 3D-Rekonstruktion auf.</string>
+    <string name="capture_untitled">Aufnahme %1$s</string>
+    <string name="capture_stats">%1$d Fotos · %2$d%% abgedeckt · %3$s</string>
+    <string name="capture_interrupted">Unterbrochen · %1$d Fotos behalten</string>
+    <string name="capture_rename">Umbenennen</string>
+    <string name="capture_export">ZIP exportieren</string>
+    <string name="capture_delete">Löschen</string>
+    <string name="capture_delete_title">Diese Aufnahme löschen?</string>
+    <string name="capture_delete_body">Die %1$d Fotos werden von diesem Telefon gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="capture_rename_title">Aufnahme umbenennen</string>
+    <string name="capture_name_hint">Name</string>
+    <string name="capture_exporting">Export läuft %1$d%% …</string>
+    <string name="capture_exported">Aufnahme exportiert</string>
+    <string name="capture_export_failed">Export fehlgeschlagen. Prüfen Sie den freien Speicher am Speicherort.</string>
+    <string name="capture_more">Weitere Optionen</string>
+    <string name="capture_device_report">Gerätebericht</string>
+    <string name="capture_back">Zurück</string>
+    <string name="capture_copy">Kopieren</string>
+    <string name="capture_copied">Kopiert</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="close">Schließen</string>
+
+    <!-- ARCore notice (Google's required disclosure) -->
+
+    <!-- Availability and permission -->
+    <string name="capture_permission_title">Kamerazugriff erforderlich</string>
+    <string name="capture_permission_body">ReverseScan 3D verwendet die Kamera nur während einer Aufnahme. Fotos werden auf diesem Gerät gespeichert.</string>
+    <string name="capture_permission_allow">Kamera erlauben</string>
+    <string name="capture_permission_settings">Einstellungen öffnen</string>
+
+    <!-- Capture screen -->
+    <string name="capture_close">Aufnahme schließen</string>
+    <string name="capture_done">Fertig</string>
+    <string name="capture_coverage_desc">%1$d%% des Objekts abgedeckt</string>
+    <string name="capture_leave_title">Aufnahme behalten?</string>
+    <string name="capture_leave_body">%1$d Fotos wurden bisher aufgenommen.</string>
+    <string name="capture_keep">Behalten</string>
+    <string name="capture_discard">Verwerfen</string>
+    <string name="capture_error_title">Aufnahme angehalten</string>
+
+    <string name="guide_hot">Das Telefon ist heiß. Aufnahme pausiert, bis es abgekühlt ist.</string>
+    <string name="guide_low_storage">Speicher fast voll. Aufnahme pausiert.</string>
+    <string name="guide_paused">Pausiert</string>
+
+    <!-- Summary -->
+    <string name="capture_saved">Aufnahme gespeichert</string>
+    <string name="capture_summary_photos">Fotos</string>
+    <string name="capture_summary_covered">Abdeckung</string>
+    <string name="capture_summary_size">Speicher</string>
+    <string name="capture_summary_missing_low">Fehlen: einige Blickwinkel von unten.</string>
+    <string name="capture_summary_missing_mid">Fehlen: einige Blickwinkel von oben.</string>
+    <string name="capture_summary_complete">Alle Seiten wurden erfasst.</string>
+    <string name="capture_summary_next">Sie können jetzt mit der 3D-Modellerstellung beginnen.</string>
+
+    <!-- CameraX capture: object tap, smart shutter (approved mockups A–E, 2026-11-11). -->
+    <string name="capture_tap_object">Tippen Sie auf das Objekt, um zu beginnen</string>
+    <string name="capture_keep_moving">Langsam weiter um das Objekt gehen</string>
+    <string name="capture_hold_steady">Telefon ruhig halten</string>
+    <string name="capture_saving_photo">Foto wird gespeichert …</string>
+    <string name="capture_manual_hint">Für jedes Foto den Auslöser drücken</string>
+    <string name="capture_photo_failed">Das letzte Foto konnte nicht gespeichert werden. Die automatische Aufnahme wurde pausiert.</string>
+    <string name="capture_no_sensors">Dieses Telefon hat keine Bewegungssensoren für die automatische Aufnahme. Verwenden Sie den manuellen Auslöser.</string>
+    <string name="capture_count">%1$d Fotos · empfohlen: mindestens 40</string>
+    <string name="capture_mode_smart">Automatisch</string>
+    <string name="capture_mode_manual">Manuell</string>
+    <string name="capture_pause_short">Pause</string>
+    <string name="capture_resume">Fortsetzen</string>
+    <string name="capture_shutter_desc">Foto aufnehmen</string>
+    <string name="capture_shutter_locked">Auslöser gesperrt, bis das Objekt markiert ist</string>
+    <string name="capture_shutter_setting">Auslöser</string>
+    <string name="capture_shutter_smart_desc">Nimmt ein Foto auf, wenn Sie den Blickwinkel ausreichend geändert haben und das Telefon ruhig halten.</string>
+    <string name="capture_shutter_manual_desc">Sie lösen jedes Foto manuell aus.</string>
+    <string name="capture_import">Aufnahme-ZIP importieren</string>
+    <string name="capture_import_short">ZIP importieren</string>
+    <string name="capture_new_scan">Neue Aufnahme starten</string>
+    <string name="capture_torch_on">Taschenlampe EIN</string>
+    <string name="capture_torch_off">Taschenlampe AUS</string>
+    <string name="capture_coverage_title">Blickwinkel-Abdeckung</string>
+    <string name="capture_coverage_done">Türkis — Blickwinkel aufgenommen</string>
+    <string name="capture_coverage_missing">Grau — Blickwinkel fehlt noch</string>
+    <string name="capture_coverage_bottom">Die Unterseite separat aufnehmen, indem Sie das Objekt umdrehen</string>
+    <string name="capture_guide_title">Gehen Sie um das Objekt herum</string>
+    <string name="capture_guide_body">Halten Sie das Objekt in der Mitte des Bildes. Die automatische Aufnahme erstellt ein Foto, wenn sich der Blickwinkel ändert und das Telefon kurz ruhig gehalten wird. Für höhere Blickwinkel die Kamera leicht nach unten neigen. Die Anzeige zeigt die Blickwinkel-Abdeckung anhand der Neigung des Telefons; sie misst nicht die tatsächlich fotografierten Oberflächenbereiche.</string>
+    <string name="capture_guide_done">Türkis — aufgenommen</string>
+    <string name="capture_guide_missing">Grau — noch nicht aufgenommen</string>
+    <string name="capture_target_lost">Objekt verloren — kein Foto aufgenommen. Bringen Sie es wieder ins Bild.</string>
+    <string name="capture_target_edge">Das Objekt befindet sich am Bildrand. Bewegen Sie es näher zur Mitte.</string>
+    <string name="capture_target_edge_label">OBJEKT AM RAND — ZUR MITTE BEWEGEN</string>
+    <string name="capture_target_detected_label">OBJEKT IM BILD — WIRD VERFOLGT</string>
+    <string name="capture_target_lost_label">OBJEKT VERLOREN — KAMERA DARAUF RICHTEN</string>
+    <string name="capture_target_wait_label">TIPPE AUF DAS OBJEKT IM BILD</string>
+</resources>

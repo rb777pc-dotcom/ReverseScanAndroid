@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Strata" parent="Theme.Strata.Light">
+        <item name="android:windowSplashScreenBackground">@color/brand_night</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_brand_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/brand_night</item>
+    </style>
+</resources>

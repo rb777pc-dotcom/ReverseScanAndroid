@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: Support, Help, About, Credits, License (each opens a full-screen page). -->
+    <string name="info_support">Contact</string>
+    <string name="info_help">Help</string>
+    <string name="info_about">About ReverseScan 3D</string>
+    <string name="info_credits">Components and acknowledgements</string>
+    <string name="info_license">Licences</string>
+    <string name="info_close">Close</string>
+    <string name="info_version">%1$s (build %2$d)</string>
+
+    <string name="support_body">Contact the developer: rb-service@live.de
+Source code and issue tracker: https://github.com/rb777pc-dotcom/ReverseScanAndroid</string>
+
+    <string name="about_body">ReverseScan 3D is an Android application for capturing, building and viewing 3D models.
+
+CAPTURE AND RECONSTRUCTION
+• Capture a stationary object with the phone camera using the automatic or manual shutter.
+• On-screen guidance helps keep the object in frame and collect overlapping viewpoints.
+• Save capture sessions and photos on the device; export or import a capture archive in ZIP format.
+• Reconstruct a 3D model from a set of photographs directly on the phone.
+• Transfer colour and texture from the photographs to the reconstructed model.
+
+MODEL VIEWING AND TOOLS
+• Import STL, OBJ, PLY, 3MF, glTF and GLB models.
+• Rotate, pan and zoom; use perspective or orthographic projection and standard top, front, side and isometric views.
+• Measure the distance between two selected surface points and inspect a section through the model.
+• Inspect model information and analyse mesh defects, including open or non-manifold edges and flipped or degenerate triangles.
+• Save a view snapshot and export the result as GLB or OBJ.
+
+Capture processing and reconstruction run on the device. Results depend on lighting, surface texture and reflectivity, viewpoint overlap and phone performance. The app is not a calibrated measuring instrument and does not guarantee a watertight or print-ready mesh.</string>
+    <string name="about_thanks">Developer: BÄHR. Copyright © 2026. Contact: rb-service@live.de. Project and source code: https://github.com/rb777pc-dotcom/ReverseScanAndroid.</string>
+
+    <string name="license_copyright">Copyright © 2026 BÄHR. ReverseScan 3D modifications.</string>
+    <string name="license_body">ReverseScan 3D is distributed under the GNU Affero General Public License version 3 (AGPL-3.0). Developer of the ReverseScan modifications: BÄHR. Contact: rb-service@live.de. Project and source code: https://github.com/rb777pc-dotcom/ReverseScanAndroid. Required upstream and third-party copyright notices remain in the full licence and third-party notices.</string>
+    <string name="license_full">Full licence text (GNU AGPL v3)</string>
+    <string name="license_notices">Third-party notices</string>
+
+    <string name="help_body">1. OPEN OR IMPORT A MODEL
+Tap Open 3D model and choose a file in Android\'s file picker. You can also open a supported file from a file manager using Open with or Share. Supported formats: STL, OBJ, PLY, 3MF, glTF and GLB. A ZIP archive can be opened when it contains a supported model. Recent files are shortcuts, not copies; if the original file has moved or been deleted, select it again.
+
+2. NAVIGATE THE 3D VIEW
+• Drag with one finger to rotate; drag with two fingers to pan; pinch to zoom.
+• Use the view controls for perspective or orthographic projection and top, front, side or isometric views.
+• Fit centres the model in the viewport. Display modes show a solid surface, edges or wireframe. Photo colours are available when the model contains them.
+
+3. MEASURE, SECTION AND CHECK THE MESH
+• Choose Measure and tap two points on the surface. The app reports the distance between the selected points. This is a measurement of model coordinates, not independent physical calibration.
+• Choose Section and move the cutting plane to inspect the inside of the model.
+• Run Mesh check to detect open or non-manifold edges, flipped or degenerate triangles and other geometry issues. The check reports defects; it does not repair them.
+• Snapshot saves an image of the current view. Model information shows file and geometry properties. STL, OBJ and PLY may not specify units, so verify units before relying on dimensions or volume.
+
+4. CAPTURE AN OBJECT
+Open Captures, choose New capture and grant camera permission. Place a stationary object in even, bright light. Matte surfaces with visible texture work best. Glass, mirrors, shiny metal, transparent and plain surfaces are difficult to reconstruct.
+Tap the object in the preview to begin. Smart shutter takes a photo after the phone has moved to a new angle and become steady; Manual shutter takes a photo when you press the shutter button. Walk slowly around the object, keeping it in frame, then capture additional higher and lower viewpoints. Consecutive photos must overlap. Around 40 or more photos is a useful starting point; complex objects may need more.
+
+5. SAVE AND BUILD
+Tap Done to save the capture. It appears in My captures. You can rename it or export a ZIP backup. To transfer a capture to another phone, import its ZIP archive from the capture library.
+Open a saved capture and choose Build 3D model. Reconstruction runs on the phone and may take several minutes. Time depends on photo count, scene complexity and device performance. Keep enough free storage and do not force-stop the app. If box review is available, check that the box encloses the whole object before continuing.
+
+6. REVIEW AND EXPORT
+Open the completed model in the viewer and inspect every side. Areas without enough viewpoints may contain holes or distortions. GLB can package geometry, colour and textures in one file. OBJ is exported as a ZIP containing the model, materials and texture images. Choose a destination in Android\'s save dialog.
+
+7. TROUBLESHOOTING
+• Too few photos were aligned: retake the object with more overlap and stronger surface texture.
+• A side is missing: capture additional viewpoints of that area without moving the object during a capture session.
+• Holes remain: add photos of the missing areas and rebuild. Automatic guaranteed hole repair is not included in this version.
+• Not enough memory or storage: close other apps and free device storage.</string>
+
+    <!-- Credits: one line per project ("name" by author (link) = what it does here). -->
+    <string name="credit_viewer">the original 3D viewer this app grew from</string>
+    <string name="credit_drako">decoding Draco-compressed glTF models</string>
+    <string name="credit_meshopt">decoding meshoptimizer-compressed glTF models</string>
+    <string name="credit_mve">importing photos, placing the cameras, and cleaning up the built model</string>
+    <string name="credit_texturing">colouring the built model from the photos</string>
+    <string name="credit_mapmap">choosing which photo colours each part of the model</string>
+    <string name="credit_rayint">checking which parts of the model each photo can see</string>
+    <string name="credit_openmvs">measuring depth from the photos and building the model\'s surface</string>
+    <string name="credit_opencv">image processing inside the model builder</string>
+    <string name="credit_boost">general-purpose C++ building blocks for the model builder</string>
+    <string name="credit_cgal">the geometry that builds the model\'s surface</string>
+    <string name="credit_vcg">cleaning and simplifying the built surface</string>
+    <string name="credit_nanoflann">fast nearest-point searches while building</string>
+    <string name="credit_eigen">the maths (matrices and vectors) in the model builder</string>
+    <string name="credit_tbb">running the colouring step on several processor cores</string>
+    <string name="credit_libjpeg">reading the photos</string>
+    <string name="credit_libpng">reading and writing images inside the model builder</string>
+    <string name="credit_llvm_omp">running the model builder on several processor cores</string>
+    <string name="credit_androidx">the app\'s screens, camera and photo handling</string>
+    <string name="plans_title">Planned for future versions</string>
+    <string name="plans_body">The following items are under consideration and are not features of this build:
+• Scale calibration and improved measurement accuracy.
+• Mesh editing tools, including hole filling and geometry repair.
+• Additional exchange formats, including STEP, subject to a full CAD converter.
+• Better reconstruction of difficult, plain and reflective surfaces.
+• Further model analysis and 3D-print preparation tools.
+
+Scope and timing may change. Listing an item here does not mean it is already implemented.</string>
+</resources>

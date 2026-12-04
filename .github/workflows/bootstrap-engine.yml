@@ -1,0 +1,85 @@
+name: Bootstrap own engine source
+
+# One-time import: turns "clone Strata:3D at build time + patch it" into real source code
+# inside this repository (folder engine/), so modules can be replaced one by one.
+# The original copyright and licence files are kept (AGPL-3.0-or-later).
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/bootstrap-engine.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout ReverseScanAndroid
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream source (Strata:3D)
+        uses: actions/checkout@v4
+        with:
+          repository: damzenquis/Strata-3D
+          ref: main
+          path: scanner-engine
+
+      - name: Record upstream commit
+        run: echo "UPSTREAM_SHA=$(git -C scanner-engine rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Apply ReverseScan changes (keeping original authors in source files)
+        env:
+          KEEP_UPSTREAM_AUTHORS: "1"
+        run: |
+          python3 tools/patch_scanner.py
+          python3 tools/prepare_branding.py
+          sed -i -E 's/, *letterSpacing = [^,)]*\\.sp//g' scanner-engine/app/src/main/java/app/strata3d/ui/ViewerScreen.kt
+
+      - name: Adapt upstream native scripts for Linux runner
+        working-directory: scanner-engine
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ["tools/recon/build.sh", "tools/recon/openmvs/build_openmvs.sh"]:
+              p = Path(name)
+              s = p.read_text()
+              s = s.replace('SDK="${ANDROID_HOME:-$LOCALAPPDATA/Android/Sdk}"', 'SDK="${ANDROID_HOME:?ANDROID_HOME is not set}"')
+              s = s.replace('"-DCMAKE_MAKE_PROGRAM=$CM/ninja.exe"', '"-DCMAKE_MAKE_PROGRAM=ninja"')
+              s = s.replace('"$CM/cmake"', 'cmake')
+              p.write_text(s)
+          p = Path("tools/recon/openmvs/build_openmvs.sh")
+          s = p.read_text()
+          needle = "clone https://github.com/cdcseacave/openMVS.git openmvs v2.4.0"
+          replacement = needle + "\nsed -i 's/pkg_check_modules(${PREFIX} REQUIRED IMPORTED_TARGET ${MODULE_NAME})/pkg_check_modules(${PREFIX} QUIET IMPORTED_TARGET ${MODULE_NAME})/' \"$W/src/openmvs/libs/IO/CMakeLists.txt\""
+          if needle not in s:
+              raise SystemExit("OpenMVS clone marker not found; refusing unsafe patch")
+          p.write_text(s.replace(needle, replacement, 1))
+          PY
+          grep -nE 'SDK=|CMAKE_MAKE_PROGRAM|pkg_check_modules' tools/recon/build.sh tools/recon/openmvs/build_openmvs.sh
+
+      - name: Copy source into engine/
+        run: |
+          rm -rf engine
+          mkdir engine
+          tar -C scanner-engine --exclude=.git -cf - . | tar -C engine -xf -
+          cat > engine/README_ORIGIN.md <<EOF
+          # ReverseScan 3D engine source
+
+          Derived from Strata:3D by David Morales (https://github.com/damzenquis/Strata-3D),
+          upstream commit ${UPSTREAM_SHA}, licensed under AGPL-3.0-or-later.
+          Modified by BÄHR (ReverseScan 3D). The original LICENSE, NOTICE and
+          THIRD_PARTY_NOTICES files are kept unchanged. Files are being replaced step by step.
+          EOF
+          du -sh engine
+          find engine -type f | wc -l
+          test "$(du -sm engine | cut -f1)" -lt 300
+
+      - name: Commit the imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add engine
+          git commit -m "Import engine source (derived from Strata:3D @ ${UPSTREAM_SHA}, AGPL-3.0)"
+          git push origin HEAD:main

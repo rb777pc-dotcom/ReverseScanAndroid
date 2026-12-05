@@ -205,7 +205,7 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
                     engine.setMode(if (state.mode == Mode.SMART) Mode.MANUAL else Mode.SMART)
                 }
                 Spacer(Modifier.width(8.dp))
-                Pill(stringResource(R.string.capture_count, state.photoCount))
+                Pill("${state.photoCount}/40")
             }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -214,9 +214,7 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(stringResource(R.string.capture_coverage_title), color = OnScrim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text(stringResource(R.string.capture_coverage_done), color = Teal, fontSize = 11.sp)
-                    Text(stringResource(R.string.capture_coverage_missing), color = OnScrim, fontSize = 11.sp)
-                    Text(stringResource(R.string.capture_coverage_bottom), color = OnScrim, fontSize = 10.sp)
+
                 }
                 CoverageDome(listOf(state.lowerRing, state.upperRing), null, Modifier.size(104.dp))
             }

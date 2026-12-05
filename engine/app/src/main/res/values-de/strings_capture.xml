@@ -100,4 +100,7 @@
     <string name="capture_target_detected_label">OBJEKT IM BILD — WIRD VERFOLGT</string>
     <string name="capture_target_lost_label">OBJEKT VERLOREN — KAMERA DARAUF RICHTEN</string>
     <string name="capture_target_wait_label">TIPPE AUF DAS OBJEKT IM BILD</string>
+    <string name="capture_hint_top">Jetzt von oben aufnehmen, 30–45°</string>
+    <string name="capture_hint_dark">Zu dunkel: seitlich Licht ergänzen</string>
+    <string name="capture_hint_glare">Blendung: Telefon neigen oder Taschenlampe aus</string>
 </resources>

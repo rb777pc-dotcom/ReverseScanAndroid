@@ -179,23 +179,17 @@ fun CaptureSummaryScreen(viewModel: CaptureLibraryViewModel, captureId: String?,
                 preview = preview,
                 onExport = { exporting = true },
                 onOpen = {
-                    val modelDir = java.io.File(capture.dir, "model")
-                    scope.launch {
-                        val glb = withContext(Dispatchers.IO) {
-                            runCatching {
-                                val outDir = java.io.File(context.filesDir, "opened-models").apply { mkdirs() }
-                                java.io.File(outDir, capture.id + ".glb").also { file ->
-                                    file.outputStream().use { out ->
-                                        app.strata3d.capture.recon.ModelExport.write(modelDir, app.strata3d.capture.recon.ModelExport.Format.GLB, out) { true }
-                                    }
-                                }
-                            }.getOrNull()
-                        }
-                        if (glb?.isFile == true) context.startActivity(
+                    // Open the textured OBJ itself (model.obj + model.mtl + colour images sit in the same folder):
+                    // the viewer shows photo colours for OBJ, but its glTF/GLB reader ignores materials and textures.
+                    val obj = java.io.File(capture.dir, "model/model.obj")
+                    if (obj.isFile) {
+                        context.startActivity(
                             android.content.Intent(context, app.strata3d.MainActivity::class.java)
-                                .putExtra(app.strata3d.MainActivity.EXTRA_MODEL_PATH, glb.path)
+                                .putExtra(app.strata3d.MainActivity.EXTRA_MODEL_PATH, obj.path)
                                 .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                        ) else snackbar.showSnackbar("Не удалось подготовить цветную модель для просмотра")
+                        )
+                    } else {
+                        scope.launch { snackbar.showSnackbar("Не удалось найти модель для просмотра") }
                     }
                 },
             )

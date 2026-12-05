@@ -214,6 +214,16 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(stringResource(R.string.capture_coverage_title), color = OnScrim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    val upperFrac = state.upperRing.count { it } / state.upperRing.size.coerceAtLeast(1).toFloat()
+                    val lowerFrac = state.lowerRing.count { it } / state.lowerRing.size.coerceAtLeast(1).toFloat()
+                    if (state.photoCount >= 12 && lowerFrac >= 0.5f && upperFrac < 0.4f) {
+                        Text(stringResource(R.string.capture_hint_top), color = Teal, fontSize = 12.sp)
+                    }
+                    if (state.lightHint == 1) {
+                        Text(stringResource(R.string.capture_hint_dark), color = Color(0xFFFFC04D), fontSize = 12.sp)
+                    } else if (state.lightHint == 2) {
+                        Text(stringResource(R.string.capture_hint_glare), color = Color(0xFFFFC04D), fontSize = 12.sp)
+                    }
 
                 }
                 CoverageDome(listOf(state.lowerRing, state.upperRing), null, Modifier.size(104.dp))

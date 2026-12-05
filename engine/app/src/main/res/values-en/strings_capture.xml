@@ -100,4 +100,7 @@
     <string name="capture_target_detected_label">OBJECT IN VIEW — TRACKING</string>
     <string name="capture_target_lost_label">OBJECT LOST — POINT THE CAMERA AT IT</string>
     <string name="capture_target_wait_label">TAP THE OBJECT IN THE FRAME</string>
+    <string name="capture_hint_top">Now shoot from above at 30–45°</string>
+    <string name="capture_hint_dark">Too dark: add light from the side</string>
+    <string name="capture_hint_glare">Glare: tilt the phone or turn the torch off</string>
 </resources>

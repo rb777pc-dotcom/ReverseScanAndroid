@@ -419,12 +419,14 @@ int main(int argc, char** argv) {
                     // object not always centred). Grow the box to include the tap axis instead of aborting.
                     // Only a tap far outside the plausible object area is still an error.
                     if (miss > 2.0 * r0) {
-                        std::fprintf(stderr, "%s", report.str().c_str());
-                        return fail("the tapped point is outside the object box: the cameras aimed at something else", 3);
+                        // The tap does not match where the cameras converge (the capture drifted off the tapped
+                        // object). Do not abort: keep the box on the cameras' look-at point so a model is still built.
+                        report << "tap far off axis (" << miss / radius << " x radius): tap ignored, box kept on the look-at point\n";
+                    } else {
+                        double grown = std::min(miss * 1.15 + 0.5 * radius, 2.0 * r0);
+                        report << "tap off axis by " << miss / radius << " x radius: box radius grown from " << radius << " to " << grown << "\n";
+                        radius = grown;
                     }
-                    double grown = std::min(miss * 1.15 + 0.5 * radius, 2.0 * r0);
-                    report << "tap off axis by " << miss / radius << " x radius: box radius grown from " << radius << " to " << grown << "\n";
-                    radius = grown;
                 }
             }
         } else {

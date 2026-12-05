@@ -284,7 +284,7 @@ class CameraXCapture(
                             val right = (box.right.toFloat() / rotatedWidth).coerceIn(0f, 1f)
                             val bottom = (box.bottom.toFloat() / rotatedHeight).coerceIn(0f, 1f)
                             lastObjectBox = RectF(left, top, right, bottom)
-                            val nearEdge = left <= 0.03f || top <= 0.03f || right >= 0.97f || bottom >= 0.97f
+                            val nearEdge = false
                             _state.update { it.copy(
                                 objectDetected = true,
                                 objectNearEdge = nearEdge,

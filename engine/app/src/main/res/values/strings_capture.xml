@@ -103,4 +103,7 @@
     <string name="capture_target_detected_label">ПРЕДМЕТ В КАДРЕ — ОТСЛЕЖИВАЕТСЯ</string>
     <string name="capture_target_lost_label">ПРЕДМЕТ ПОТЕРЯН — НАВЕДИТЕ КАМЕРУ</string>
     <string name="capture_target_wait_label">НАЖМИТЕ НА ПРЕДМЕТ В КАДРЕ</string>
+    <string name="capture_hint_top">Теперь снимите сверху под 30–45°</string>
+    <string name="capture_hint_dark">Темно: добавьте свет сбоку</string>
+    <string name="capture_hint_glare">Блик: наклоните телефон или уберите фонарь</string>
 </resources>

@@ -90,6 +90,7 @@ class CameraXCapture(
         val objectTrackingId: Int? = null,
         val torchAvailable: Boolean = false,
         val torchOn: Boolean = false,
+        val lightHint: Int = 0,
         val notice: Notice = Notice.NONE,
         /** 0..1 toward the next smart photo. */
         val progress: Double = 0.0,
@@ -147,6 +148,8 @@ class CameraXCapture(
             .build()
     )
     @Volatile private var missedObjectFrames = 0
+    @Volatile private var lightHintFrames = 0
+    @Volatile private var pendingLightHint = 0
     @Volatile private var selectedObjectTrackingId: Int? = null
     @Volatile private var lastObjectBox: RectF? = null
     private var resumed = false
@@ -217,6 +220,39 @@ class CameraXCapture(
                 proxy.close()
             } else {
                 val rotation = proxy.imageInfo.rotationDegrees
+                // Light hint from the brightness of the live frame: 1 = too dark, 2 = glare, 0 = fine.
+                runCatching {
+                    val yPlane = media.planes[0]
+                    val yBuf = yPlane.buffer
+                    var sum = 0L
+                    var bright = 0
+                    var count = 0
+                    var row = 0
+                    while (row < media.height) {
+                        var col = 0
+                        while (col < media.width) {
+                            val v = yBuf.get(row * yPlane.rowStride + col * yPlane.pixelStride).toInt() and 0xFF
+                            sum += v
+                            if (v >= 250) bright++
+                            count++
+                            col += 16
+                        }
+                        row += 16
+                    }
+                    if (count > 0) {
+                        val mean = (sum / count).toInt()
+                        val hint = when {
+                            mean < 40 -> 1
+                            bright * 100 / count >= 8 -> 2
+                            else -> 0
+                        }
+                        lightHintFrames = if (hint == pendingLightHint) lightHintFrames + 1 else 0
+                        pendingLightHint = hint
+                        if (lightHintFrames >= 5 && _state.value.lightHint != hint) {
+                            _state.update { it.copy(lightHint = hint) }
+                        }
+                    }
+                }
                 objectDetector.process(InputImage.fromMediaImage(media, rotation))
                     .addOnSuccessListener { objects ->
                         val selectedTap = synchronized(lock) { manifest?.objectTap }

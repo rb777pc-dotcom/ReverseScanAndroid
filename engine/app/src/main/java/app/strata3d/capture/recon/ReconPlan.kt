@@ -77,14 +77,14 @@ object ReconPlan {
      * Pieces smaller than this are removed as strays: 2 % of the surface's vertices, at least 100. (A fixed 10,000 suited
      * MVE's 40k+ vertex surfaces; an OpenMVS bottle has about 14k, so a real part could be deleted.)
      */
-    fun minComponentVertices(surfaceVertices: Int): Int = maxOf(100, surfaceVertices / 50)
+    fun minComponentVertices(surfaceVertices: Int): Int = maxOf(100, surfaceVertices / 20)
 
     /** Vertex count from a PLY header, or null. */
     fun plyVertexCount(header: String): Int? =
         Regex("(?m)^element vertex (\\d+)").find(header)?.groupValues?.get(1)?.toIntOrNull()
 
     /** Ground-cut height: 2 % of the median camera distance (the desk layer measured 0.3–1.5 %). */
-    fun groundCutHeight(medianCameraDistance: Double): Double = 0.02 * medianCameraDistance
+    fun groundCutHeight(medianCameraDistance: Double): Double = 0.03 * medianCameraDistance
 
     /** Arguments per tool. [scene] is the MVE scene folder; paths are absolute. */
     object Args {

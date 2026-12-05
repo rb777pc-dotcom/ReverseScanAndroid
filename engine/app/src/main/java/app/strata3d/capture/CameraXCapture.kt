@@ -261,9 +261,15 @@ class CameraXCapture(
                                         val dx = (left + right) * 0.5f - old.centerX()
                                         val dy = (top + bottom) * 0.5f - old.centerY()
                                         val distance2 = dx * dx + dy * dy
+                                        val missed = missedObjectFrames
+                                        val reach = 0.055f + 0.04f * missed.coerceAtMost(15)
+                                        val cxOff = (left + right) * 0.5f - 0.5f
+                                        val cyOff = (top + bottom) * 0.5f - 0.5f
+                                        val centre2 = cxOff * cxOff + cyOff * cyOff
                                         val sameTarget = ratio in 0.35f..2.8f &&
-                                            (iou >= 0.08f || (distance2 <= 0.055f * 0.055f && iou >= 0.02f))
-                                        if (sameTarget) obj to (distance2 - iou * 0.04f) else null
+                                            (iou >= 0.08f || (distance2 <= 0.055f * 0.055f && iou >= 0.02f) ||
+                                                (missed >= 2 && distance2 <= reach * reach))
+                                        if (sameTarget) obj to (distance2 + 0.5f * centre2 - iou * 0.04f) else null
                                     }
                                 }
                                 candidates.minByOrNull { it.second }?.first

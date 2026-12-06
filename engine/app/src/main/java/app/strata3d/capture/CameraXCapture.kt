@@ -148,6 +148,7 @@ class CameraXCapture(
             .build()
     )
     @Volatile private var missedObjectFrames = 0
+    private var smoothBox: RectF? = null
     @Volatile private var lightHintFrames = 0
     @Volatile private var pendingLightHint = 0
     @Volatile private var selectedObjectTrackingId: Int? = null
@@ -319,12 +320,27 @@ class CameraXCapture(
                             val top = (box.top.toFloat() / rotatedHeight).coerceIn(0f, 1f)
                             val right = (box.right.toFloat() / rotatedWidth).coerceIn(0f, 1f)
                             val bottom = (box.bottom.toFloat() / rotatedHeight).coerceIn(0f, 1f)
-                            lastObjectBox = RectF(left, top, right, bottom)
+                            // Smooth the drawn box: the detector flips between a part of the object and the whole
+                            // frame, so a sudden size change is mostly ignored and the box follows slowly.
+                            val rawBox = RectF(left, top, right, bottom)
+                            val prevBox = smoothBox
+                            val shown = if (prevBox == null) rawBox else {
+                                val rawArea = (rawBox.width() * rawBox.height()).coerceAtLeast(0.0001f)
+                                val prevArea = (prevBox.width() * prevBox.height()).coerceAtLeast(0.0001f)
+                                val sizeJump = rawArea / prevArea !in 0.6f..1.7f
+                                val bw = if (sizeJump) prevBox.width() * 0.9f + rawBox.width() * 0.1f else prevBox.width() * 0.6f + rawBox.width() * 0.4f
+                                val bh = if (sizeJump) prevBox.height() * 0.9f + rawBox.height() * 0.1f else prevBox.height() * 0.6f + rawBox.height() * 0.4f
+                                val bx = prevBox.centerX() * 0.6f + rawBox.centerX() * 0.4f
+                                val by = prevBox.centerY() * 0.6f + rawBox.centerY() * 0.4f
+                                RectF(bx - bw / 2f, by - bh / 2f, bx + bw / 2f, by + bh / 2f)
+                            }
+                            smoothBox = shown
+                            lastObjectBox = shown
                             val nearEdge = false
                             _state.update { it.copy(
                                 objectDetected = true,
                                 objectNearEdge = nearEdge,
-                                objectBox = RectF(left, top, right, bottom),
+                                objectBox = shown,
                                 objectTrackingId = target.trackingId,
                                 notice = when {
                                     nearEdge -> Notice.TARGET_EDGE
@@ -424,6 +440,7 @@ class CameraXCapture(
         val tap = ObjectTap(u, v, SystemClock.elapsedRealtimeNanos(), o?.toSensorOrientation())
         selectedObjectTrackingId = null
         lastObjectBox = null
+        smoothBox = null
         missedObjectFrames = 0
         synchronized(lock) {
             if (capture == null) {

@@ -148,8 +148,8 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
             }
         }
         Box(
-            Modifier.fillMaxWidth().padding(top = 54.dp),
-            contentAlignment = Alignment.TopCenter,
+            Modifier.fillMaxSize().padding(bottom = 230.dp),
+            contentAlignment = Alignment.BottomCenter,
         ) {
             val trackingLabel = when {
                 state.objectNearEdge -> stringResource(R.string.capture_target_edge_label)
@@ -204,8 +204,7 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
                 ModeChip(state.mode, enabled = state.smartAvailable) {
                     engine.setMode(if (state.mode == Mode.SMART) Mode.MANUAL else Mode.SMART)
                 }
-                Spacer(Modifier.width(8.dp))
-                Pill("${state.photoCount}/40")
+
             }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -213,7 +212,7 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(stringResource(R.string.capture_coverage_title), color = OnScrim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${stringResource(R.string.capture_coverage_title)} · ${state.photoCount}/40", color = OnScrim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     val gapLower = if (state.photoCount >= 12) largestGap(state.lowerRing) else null
                     if (gapLower != null && state.lowerRing.count { it } * 100 < state.lowerRing.size * 85) {
                         Text(stringResource(R.string.capture_hint_gap, gapLower.first, gapLower.second), color = OnScrim, fontSize = 12.sp)

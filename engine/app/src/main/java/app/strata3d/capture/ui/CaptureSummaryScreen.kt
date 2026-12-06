@@ -244,11 +244,10 @@ private fun missingText(cells: List<List<Boolean>>): String {
     // Report the ring with the largest share of empty cells.
     val worst = cells.indices.maxByOrNull { r -> cells[r].count { !it }.toDouble() / cells[r].size.coerceAtLeast(1) }
     val emptyShare = worst?.let { r -> cells[r].count { !it }.toDouble() / cells[r].size.coerceAtLeast(1) } ?: 0.0
-    return when {
-        worst == null || emptyShare == 0.0 -> stringResource(R.string.capture_summary_complete)
-        worst == 0 -> stringResource(R.string.capture_summary_missing_low)
-        else -> stringResource(R.string.capture_summary_missing_mid)
-    }
+    if (worst == null || emptyShare == 0.0) return stringResource(R.string.capture_summary_complete)
+    val base = if (worst == 0) stringResource(R.string.capture_summary_missing_low) else stringResource(R.string.capture_summary_missing_mid)
+    val gap = largestGap(cells[worst])
+    return if (gap == null) base else base + "\n" + stringResource(R.string.capture_hint_gap, gap.first, gap.second)
 }
 
 private const val KEY_ASKED_NOTIFICATIONS = "askedNotifications"

@@ -214,6 +214,10 @@ fun CaptureScreen(store: CaptureStore, onFinished: (String?) -> Unit, resumeCapt
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(stringResource(R.string.capture_coverage_title), color = OnScrim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    val gapLower = if (state.photoCount >= 12) largestGap(state.lowerRing) else null
+                    if (gapLower != null && state.lowerRing.count { it } * 100 < state.lowerRing.size * 85) {
+                        Text(stringResource(R.string.capture_hint_gap, gapLower.first, gapLower.second), color = OnScrim, fontSize = 12.sp)
+                    }
                     val upperFrac = state.upperRing.count { it } / state.upperRing.size.coerceAtLeast(1).toFloat()
                     val lowerFrac = state.lowerRing.count { it } / state.lowerRing.size.coerceAtLeast(1).toFloat()
                     if (state.photoCount >= 12 && lowerFrac >= 0.5f && upperFrac < 0.4f) {

@@ -371,7 +371,7 @@ int main(int argc, char** argv) {
     for (Pt const& q : near) if (q.h > base + 2 * bin && q.h < base + 3 * r0) { rads.push_back(q.rad); hs.push_back(q.h); }
     double radius = r0, top = r0;
     if (rads.size() >= 30) {
-        radius = std::min(r0, std::max(0.08 * dist, 1.15 * percentile(rads, 0.95)));
+        radius = std::min(r0, std::max(0.12 * dist, 1.5 * percentile(rads, 0.95)));
         // Height only from points inside that radius: a wall or furniture behind the object stays out.
         std::vector<double> hin;
         for (size_t i = 0; i < rads.size(); ++i) if (rads[i] <= radius) hin.push_back(hs[i]);

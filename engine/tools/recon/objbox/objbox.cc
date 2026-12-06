@@ -271,7 +271,7 @@ int main(int argc, char** argv) {
             std::vector<double> dev; for (V g : gs) dev.push_back(angleDeg(g, down));
             double med = percentile(dev, 0.5), p90 = percentile(dev, 0.9);
             report << "gravity from " << gs.size() << " photos: spread median " << med << " deg, 90% " << p90 << " deg\n";
-            if (med < 5.0) { up = down * -1.0; method = "gravity"; }
+            if (med < 12.0) { up = down * -1.0; method = "gravity"; }
             else report << "gravity directions disagree; not used\n";
         }
     }

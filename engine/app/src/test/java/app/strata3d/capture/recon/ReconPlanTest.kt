@@ -44,7 +44,7 @@ class ReconPlanTest {
         assertEquals(listOf("scene_dense.mvs", "-o", "scene_mesh.mvs", "--target-face-num", "100000", "--max-threads", "2"),
             ReconPlan.Args.omvsMesh(2))
         assertEquals(listOf("-t0", "-n", "-c275", "in.ply", "out.ply"), ReconPlan.Args.clean("in.ply", "out.ply", 275))
-        assertEquals(275, ReconPlan.minComponentVertices(13771))   // the OpenMVS bottle: strays under 2 % go
+        assertEquals(688, ReconPlan.minComponentVertices(13771))   // the OpenMVS bottle: strays under 5 % go
         assertEquals(100, ReconPlan.minComponentVertices(2000))
         assertEquals(listOf("--height=0.044981", "in.ply", "out.ply"), ReconPlan.Args.ground(0.044981, "in.ply", "out.ply"))
         assertEquals(listOf("/w/scene::undistorted", "m.ply", "/c/model/model"), ReconPlan.Args.texture("/w/scene", "m.ply", "/c/model/model"))
@@ -60,7 +60,7 @@ class ReconPlanTest {
         """.trimIndent()
         assertEquals(2.24903, ReconPlan.medianDistance(report)!!, 1e-9)
         assertTrue(ReconPlan.onSurface(report))
-        assertEquals(0.0449806, ReconPlan.groundCutHeight(2.24903), 1e-6)
+        assertEquals(0.0674709, ReconPlan.groundCutHeight(2.24903), 1e-6)
         assertFalse(ReconPlan.onSurface(report.replace("on surface", "no surface")))
         assertFalse(ReconPlan.onSurface("method legacy"))
         assertNull(ReconPlan.medianDistance("no distance here"))

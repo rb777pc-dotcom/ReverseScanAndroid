@@ -212,6 +212,9 @@ private fun Ready(
             if (s.photos > 0 && s.photos > s.placed) {
                 Text(stringResource(R.string.recon_ready_gaps, s.photos - s.placed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            s.boxMethod?.let {
+                Text("Orientation: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             // Real size: the model's height x width x depth once sized, otherwise an honest "Size not set".
             val dims = size?.dimensionsMm
             Row(Modifier.fillMaxWidth().clickable(onClick = onSize).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

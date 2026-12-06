@@ -58,8 +58,8 @@
     <string name="capture_summary_photos">Photos</string>
     <string name="capture_summary_covered">Covered</string>
     <string name="capture_summary_size">Storage</string>
-    <string name="capture_summary_missing_low">Missing: some low angles.</string>
-    <string name="capture_summary_missing_mid">Missing: some angles from above.</string>
+    <string name="capture_summary_missing_low">Missing: some angles at the object\'s level (outer ring).</string>
+    <string name="capture_summary_missing_mid">Missing: some angles from above (inner ring).</string>
     <string name="capture_summary_complete">Every side is covered.</string>
     <string name="capture_summary_next">Reconstruction arrives in a later update.</string>
 
@@ -103,4 +103,5 @@
     <string name="capture_hint_top">Now shoot from above at 30–45°</string>
     <string name="capture_hint_dark">Too dark: add light from the side</string>
     <string name="capture_hint_glare">Glare: tilt the phone or turn the torch off</string>
+    <string name="capture_hint_gap">Grey part of the dial: %1$d° to %2$d° (from the top, clockwise).</string>
 </resources>

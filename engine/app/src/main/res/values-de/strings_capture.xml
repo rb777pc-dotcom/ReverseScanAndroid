@@ -58,8 +58,8 @@
     <string name="capture_summary_photos">Fotos</string>
     <string name="capture_summary_covered">Abdeckung</string>
     <string name="capture_summary_size">Speicher</string>
-    <string name="capture_summary_missing_low">Fehlen: einige Blickwinkel von unten.</string>
-    <string name="capture_summary_missing_mid">Fehlen: einige Blickwinkel von oben.</string>
+    <string name="capture_summary_missing_low">Fehlen: einige Blickwinkel auf Höhe des Objekts (äußerer Ring).</string>
+    <string name="capture_summary_missing_mid">Fehlen: einige Blickwinkel von oben (innerer Ring).</string>
     <string name="capture_summary_complete">Alle Seiten wurden erfasst.</string>
     <string name="capture_summary_next">Sie können jetzt mit der 3D-Modellerstellung beginnen.</string>
 
@@ -103,4 +103,5 @@
     <string name="capture_hint_top">Jetzt von oben aufnehmen, 30–45°</string>
     <string name="capture_hint_dark">Zu dunkel: seitlich Licht ergänzen</string>
     <string name="capture_hint_glare">Blendung: Telefon neigen oder Taschenlampe aus</string>
+    <string name="capture_hint_gap">Graue Stelle im Kreis: %1$d° bis %2$d° (von oben, im Uhrzeigersinn).</string>
 </resources>

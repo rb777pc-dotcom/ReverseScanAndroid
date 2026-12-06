@@ -58,8 +58,8 @@
     <string name="capture_summary_photos">Фотографии</string>
     <string name="capture_summary_covered">Охват ракурсов</string>
     <string name="capture_summary_size">Размер</string>
-    <string name="capture_summary_missing_low">Не хватает ракурсов снизу.</string>
-    <string name="capture_summary_missing_mid">Не хватает ракурсов сверху.</string>
+    <string name="capture_summary_missing_low">Не хватает ракурсов на уровне предмета (внешний круг).</string>
+    <string name="capture_summary_missing_mid">Не хватает ракурсов сверху (внутренний круг).</string>
     <string name="capture_summary_complete">Все стороны объекта охвачены.</string>
     <string name="capture_summary_next">Можно запускать построение 3D-модели.</string>
 
@@ -106,4 +106,5 @@
     <string name="capture_hint_top">Теперь снимите сверху под 30–45°</string>
     <string name="capture_hint_dark">Темно: добавьте свет сбоку</string>
     <string name="capture_hint_glare">Блик: наклоните телефон или уберите фонарь</string>
+    <string name="capture_hint_gap">Серый участок круга: от %1$d° до %2$d° (от верха по часовой стрелке).</string>
 </resources>
